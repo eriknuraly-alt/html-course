@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест: Подготовка к СОР по HTML и CSS</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-question {
+            background-color: rgba(12, 12, 12, 0.95);
+            border: 1px solid #262626;
+            border-radius: 6px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .quiz-question h3 {
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+        .quiz-question h3 span {
+            color: #00ff41;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #111111;
+            border: 1px solid #333333;
+            padding: 12px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #ffffff;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            border-color: #00ff41;
+            background-color: #161616;
+        }
+        .quiz-option input[type="radio"] {
+            accent-color: #00ff41;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .quiz-option.correct {
+            border-color: #00ff41;
+            background-color: rgba(0, 255, 65, 0.15);
+        }
+        .quiz-option.wrong {
+            border-color: #ff4d4d;
+            background-color: rgba(255, 77, 77, 0.15);
+        }
+        .quiz-result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            background-color: #0d0d0d;
+            border: 1px solid #00ff41;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+        }
+        .quiz-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        .quiz-btn {
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">Главная</a>
+        <a href="lesson2.html">Урок 2</a>
+        <a href="lesson3.html">Урок 3</a>
+        <a href="lesson4.html">Урок 4</a>
+        <a href="lesson5.html">Урок 5</a>
+        <a href="quiz.html" class="active">Тест (СОР)</a>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Тест: Подготовка к СОР</h1>
+            <p>Проверьте базовые знания HTML и CSS перед созданием своего сайта. Выберите по одному варианту в каждом вопросе.</p>
+        </header>
+
+        <form id="quizForm">
+            <!-- Вопрос 1 -->
+            <div class="quiz-question" data-answer="0">
+                <h3><span>01 //</span> Вы создаете главную страницу сайта и хотите добавить самый крупный заголовок раздела. Какой тег HTML для этого подходит лучше всего?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q1" value="0"> &lt;h1&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="1"> &lt;p&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="2"> &lt;h6&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q1" value="3"> &lt;title&gt;</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 2 -->
+            <div class="quiz-question" data-answer="1">
+                <h3><span>02 //</span> Какой тег HTML используется для создания кликабельной ссылки на другую страницу или внешний сайт?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q2" value="0"> &lt;button&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="1"> &lt;a&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="2"> &lt;link&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q2" value="3"> &lt;nav&gt;</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 3 -->
+            <div class="quiz-question" data-answer="2">
+                <h3><span>03 //</span> Вы вставляете картинку на сайт с помощью тега &lt;img&gt;. Какой атрибут указывает путь к файлу изображения?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q3" value="0"> href</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="1"> alt</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="2"> src</label>
+                    <label class="quiz-option"><input type="radio" name="q3" value="3"> link</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 4 -->
+            <div class="quiz-question" data-answer="0">
+                <h3><span>04 //</span> Какое свойство CSS изменяет цвет самого текста внутри элемента?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q4" value="0"> color</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="1"> background-color</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="2"> border-color</label>
+                    <label class="quiz-option"><input type="radio" name="q4" value="3"> font-style</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 5 -->
+            <div class="quiz-question" data-answer="1">
+                <h3><span>05 //</span> Вы хотите сделать текст внутри блока крупнее. Какое свойство CSS нужно применить?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q5" value="0"> text-size</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="1"> font-size</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="2"> font-weight</label>
+                    <label class="quiz-option"><input type="radio" name="q5" value="3"> width</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 6 -->
+            <div class="quiz-question" data-answer="0">
+                <h3><span>06 //</span> На странице есть карточка с фоном и рамкой. Вы хотите добавить свободное пространство внутри карточки между рамкой и текстом. Какое свойство подойдет?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q6" value="0"> padding</label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="1"> margin</label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="2"> gap</label>
+                    <label class="quiz-option"><input type="radio" name="q6" value="3"> border</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 7 -->
+            <div class="quiz-question" data-answer="1">
+                <h3><span>07 //</span> Вы хотите отодвинуть один блок от другого снаружи, чтобы между соседними элементами появился зазор. Какое свойство CSS используется?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q7" value="0"> padding</label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="1"> margin</label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="2"> display</label>
+                    <label class="quiz-option"><input type="radio" name="q7" value="3"> text-align</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 8 -->
+            <div class="quiz-question" data-answer="2">
+                <h3><span>08 //</span> Как правильно подключить внешний файл style.css к HTML-странице внутри тега &lt;head&gt;?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q8" value="0"> &lt;style src="style.css"&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="1"> &lt;a href="style.css"&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="2"> &lt;link rel="stylesheet" href="style.css"&gt;</label>
+                    <label class="quiz-option"><input type="radio" name="q8" value="3"> &lt;css link="style.css"&gt;</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 9 -->
+            <div class="quiz-question" data-answer="0">
+                <h3><span>09 //</span> В CSS нужно выбрать все элементы с классом card. Какой селектор написан правильно?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q9" value="0"> .card</label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="1"> #card</label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="2"> card</label>
+                    <label class="quiz-option"><input type="radio" name="q9" value="3"> *card</label>
+                </div>
+            </div>
+
+            <!-- Вопрос 10 -->
+            <div class="quiz-question" data-answer="3">
+                <h3><span>10 //</span> Вы создаете меню или набор карточек и хотите выстроить дочерние элементы в гибкую строку с помощью Flexbox. Какое значение свойства display задает контейнеру?</h3>
+                <div class="quiz-options">
+                    <label class="quiz-option"><input type="radio" name="q10" value="0"> display: block;</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="1"> display: inline;</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="2"> display: none;</label>
+                    <label class="quiz-option"><input type="radio" name="q10" value="3"> display: flex;</label>
+                </div>
+            </div>
+
+            <div class="quiz-controls">
+                <button type="button" class="btn quiz-btn" onclick="checkQuiz()">Проверить результат</button>
+                <button type="button" class="btn btn-secondary quiz-btn" onclick="resetQuiz()">Сбросить ответы</button>
+            </div>
+        </form>
+
+        <div id="quizResult" class="quiz-result"></div>
+
+        <div class="navigation-buttons">
+            <a href="lesson5.html" class="btn btn-secondary">← Назад к Уроку 5</a>
+            <a href="index.html" class="btn">На главную</a>
+        </div>
+    </main>
+
+    <script>
+        function checkQuiz() {
+            const questions = document.querySelectorAll('.quiz-question');
+            let score = 0;
+
+            questions.forEach((q) => {
+                const correctIndex = q.getAttribute('data-answer');
+                const options = q.querySelectorAll('.quiz-option');
+                const selected = q.querySelector('input[type="radio"]:checked');
+
+                options.forEach((opt, idx) => {
+                    opt.classList.remove('correct', 'wrong');
+                    if (String(idx) === correctIndex) {
+                        opt.classList.add('correct');
+                    }
+                });
+
+                if (selected) {
+                    if (selected.value === correctIndex) {
+                        score++;
+                    } else {
+                        selected.parentElement.classList.add('wrong');
+                    }
+                }
+            });
+
+            const resultBox = document.getElementById('quizResult');
+            resultBox.style.display = 'block';
+            resultBox.textContent = `// RESULT: ${score} из ${questions.length} правильных ответов (${score * 10}%)`;
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.getElementById('quizForm').reset();
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+            });
+            const resultBox = document.getElementById('quizResult');
+            resultBox.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
